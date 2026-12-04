@@ -92,7 +92,7 @@ ADVANCE = 8  # glyph grid units per character, including the gap
 
 
 def text_width(text, scale):
-    return len(text) * ADVANCE * scale
+    return int(len(text) * ADVANCE * scale)
 
 
 # ---------------------------------------------------------------- canvas
@@ -189,6 +189,8 @@ class Canvas:
 
 def draw_text(cv, text, x, y, scale, color):
     """Draw text left-aligned at (x, y); scale is px per grid unit."""
+    x = int(x)
+    y = int(y)
     width = max(2, int(round(scale * 0.6)))
     cx = x
     for ch in text:
@@ -267,9 +269,10 @@ def build():
 
     draw_text_centered(cv, "SYMPHONY", sx, 196, 1.6, MUTED)
     # Big eighth note: head, stem, and a filled triangular flag.
-    cv.fill_ellipse(sx, 330, 38, 28, GOLD_BRIGHT)
-    cv.line(sx + 36, 322, sx + 36, 210, GOLD_BRIGHT, 10)
-    cv.fill_triangle([(sx + 36, 210), (sx + 92, 234), (sx + 36, 256)], GOLD_BRIGHT)
+    # Kept clear of the SYMPHONY line above it.
+    cv.fill_ellipse(sx, 345, 38, 28, GOLD_BRIGHT)
+    cv.line(sx + 36, 337, sx + 36, 225, GOLD_BRIGHT, 10)
+    cv.fill_triangle([(sx + 36, 225), (sx + 92, 249), (sx + 36, 271)], GOLD_BRIGHT)
     draw_text_centered(cv, "FIRST NOTE", sx, 420, 3.3, CREAM)
     draw_text_centered(cv, "PRELUDE", sx, 478, 1.7, GOLD)
     diamond(cv, sx - 92, 488, 5, GOLD)
